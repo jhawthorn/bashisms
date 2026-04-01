@@ -21,20 +21,41 @@ done
 Now in Ruby, thanks to bashisms:
 
 ```ruby
-require "bashisms"
-
-def safe_sleep n
-  $SECONDS = 0
-  while $SECONDS != n
-  end
+#!/usr/bin/env -S ruby -rbashisms
+$SECONDS = 0
+while $SECONDS != $1.to_i
 end
+```
+
+```bash
+$ ./safe_sleep 5
+```
+
+OR
+
+```bash
+$ ruby -rbashisms safe_sleep 5
+```
+
+## Positional Arguments
+
+`$0`, `$1`, `$2`, ... `$9` work just like in bash:
+
+```ruby
+#!/usr/bin/env -S ruby -rbashisms
+echo "I am #{$0}"
+echo "Hello, #{$1}! You are #{$2} years old."
+```
+
+```bash
+$ ./greet World 30
+# I am ./greet
+# Hello, World! You are 30 years old.
 ```
 
 ## Variables
 
 ```ruby
-require "bashisms"
-
 $RANDOM    # => 16838
 $RANDOM    # => 4592
 

@@ -21,7 +21,12 @@ module Kernel
   def export(pair)
     key, value = pair.to_s.split("=", 2)
     ENV[key] = value
+    Bashisms.set_global("$#{key}", value)
   end
 
-  private :echo, :source, :export
+  def read
+    $REPLY = $stdin.gets&.chomp || ""
+  end
+
+  private :echo, :source, :export, :read
 end

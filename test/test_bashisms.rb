@@ -125,4 +125,20 @@ class TestBashisms < Minitest::Test
   ensure
     $VERBOSE = old_verbose
   end
+
+  def test_export_sets_global
+    export "BASHISMS_GLOBAL_TEST=hello"
+    assert_equal "hello", $BASHISMS_GLOBAL_TEST
+    assert_equal "hello", ENV["BASHISMS_GLOBAL_TEST"]
+  ensure
+    ENV.delete("BASHISMS_GLOBAL_TEST")
+  end
+
+  def test_read
+    $stdin = StringIO.new("hello world\n")
+    read
+    assert_equal "hello world", $REPLY
+  ensure
+    $stdin = STDIN
+  end
 end

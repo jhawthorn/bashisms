@@ -149,6 +149,13 @@ bashisms_lines_getter(ID id, VALUE *data)
     return INT2FIX(24);
 }
 
+static VALUE
+bashisms_set_global(VALUE self, VALUE name, VALUE value)
+{
+    rb_gv_set(StringValueCStr(name), value);
+    return value;
+}
+
 RUBY_FUNC_EXPORTED void
 Init_bashisms(void)
 {
@@ -171,4 +178,6 @@ Init_bashisms(void)
     rb_define_virtual_variable("$MACHTYPE", bashisms_machtype_getter, NULL);
     rb_define_virtual_variable("$COLUMNS", bashisms_columns_getter, NULL);
     rb_define_virtual_variable("$LINES", bashisms_lines_getter, NULL);
+
+    rb_define_module_function(rb_mBashisms, "set_global", bashisms_set_global, 2);
 }
