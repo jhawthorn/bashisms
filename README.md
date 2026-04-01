@@ -24,6 +24,7 @@ Now in Ruby, thanks to bashisms:
 #!/usr/bin/env -S ruby -rbashisms
 $SECONDS = 0
 while $SECONDS != $1.to_i
+    ;
 end
 ```
 
