@@ -7,6 +7,8 @@ module Bashisms
   class Error < StandardError; end
 end
 
+TOPLEVEL_BINDING.eval('ARGV.join("\x00") =~ /\A([^\x00]*)(?:\x00([^\x00]*)(?:\x00([^\x00]*)(?:\x00([^\x00]*)(?:\x00([^\x00]*)(?:\x00([^\x00]*)(?:\x00([^\x00]*)(?:\x00([^\x00]*)(?:\x00([^\x00]*))?)?)?)?)?)?)?)?\z/')
+
 module Kernel
   def echo(*args)
     puts(*args)
