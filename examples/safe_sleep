@@ -1,0 +1,5 @@
+#!/usr/bin/env -S ruby -rbashisms
+$SECONDS = 0
+echo "#$BASH_VERSION: Sleeping #$1 seconds"
+while $SECONDS != $1.to_i
+end
