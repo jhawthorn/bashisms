@@ -44,8 +44,8 @@ $ ruby -rbashisms safe_sleep 5
 
 ```ruby
 #!/usr/bin/env -S ruby -rbashisms
-echo "I am #{$0}"
-echo "Hello, #{$1}! You are #{$2} years old."
+echo "I am #$0"
+echo "Hello, #$1! You are #$2 years old."
 ```
 
 ```bash
